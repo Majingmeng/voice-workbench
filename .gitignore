@@ -1,0 +1,38 @@
+# ============================================================
+# 白名单模式：默认排除一切，只放行下面显式列出的源码。
+# 以后往目录里丢截图、zip、config、部署脚本，都不会误进仓库。
+# ============================================================
+*
+
+# ---------- 根目录 ----------
+!/.gitignore
+!/README.md
+!/app.py
+!/server.py
+!/client.py
+!/requirements.txt
+
+# ---------- 前端源码 ----------
+!/新UI源码/
+!/新UI源码/src/
+!/新UI源码/src/**
+!/新UI源码/index.html
+!/新UI源码/package.json
+!/新UI源码/package-lock.json
+!/新UI源码/pnpm-lock.yaml
+!/新UI源码/tsconfig.json
+!/新UI源码/vite.config.ts
+!/新UI源码/*.mjs
+
+# ---------- 双重保险：这些无论如何不进 ----------
+nul
+config.json
+server_config.json
+server_config.cloud.json
+users.db
+*.db
+*.zip
+node_modules/
+dist/
+exe构建/
+_云端验收/

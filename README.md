@@ -34,3 +34,11 @@ python app.py
 - 按 voice_id 操作音色，不按名字
 - 提交前跑一次 `npm run build`，能过再提
 - 不要提交 config / users.db / node_modules / dist
+
+## 同步方式
+
+每次部署 8767 成功后，源码会自动提交并推送到本仓库。部署失败时不会提交。
+
+```bash
+python deploy_sync.py _deploy_8767_xxx.py "改了什么"
+```

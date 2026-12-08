@@ -339,6 +339,20 @@ const lastBlockVisible = await page.evaluate(() => {
 if (!lastBlockVisible) throw new Error("滚动到底后最后一块仍被裁切");
 await page.screenshot({ path: path.join(__dir, "截图-说话人识别-小窗口.png") });
 
+// 10) 有未标记块时，确认页必须给出橙色提示
+await page.setViewport({ width: 1440, height: 1000 });
+await page.reload({ waitUntil: "networkidle2", timeout: 30000 });
+await new Promise((r) => setTimeout(r, 400));
+await openInsert();
+await fillSource('"Only one line." and some narration here.');
+await clickText("切分并继续");
+await clickText("插入到光标处");
+await new Promise((r) => setTimeout(r, 150));
+const confirmWarn = await page.evaluate(() => document.querySelector(".sr-confirm-warning")?.textContent?.trim() || "");
+console.log("未标记提示:", JSON.stringify(confirmWarn));
+if (!confirmWarn || !confirmWarn.includes("2")) throw new Error("确认页没有未指定角色的提示: " + confirmWarn);
+await page.screenshot({ path: path.join(__dir, "截图-说话人识别-未标记提示.png") });
+
 await browser.close(); server.close();
 console.log("SPEAKER_RECOGNITION_TEST_OK");
 process.exit(0);

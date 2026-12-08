@@ -237,6 +237,11 @@ export default function SpeakerRecognitionModal({
 
   const runAi = async () => {
     if (!selectedBlocks.length || aiBusy) return;
+    const selectedChars = selectedBlocks.reduce((sum, block) => sum + block.text.length, 0);
+    if (selectedChars > 60000) {
+      setError(`本次勾选的文本共 ${selectedChars} 字符，超过 AI 单次 60000 字符上限。请取消勾选部分块，或分批识别。`);
+      return;
+    }
     setAiBusy(true);
     setError("");
     setAiSummary(null);
@@ -385,7 +390,10 @@ export default function SpeakerRecognitionModal({
               autoFocus
             />
             <div className="sr-paste-meta">
-              <span>{source.length} 字符 · 原文和引号都会保留</span>
+              <span className={source.length > 60000 ? "over" : ""}>
+                {source.length} 字符 · 原文和引号都会保留
+                {source.length > 60000 ? "（已超过 AI 单次 6 万字符上限，建议分批识别）" : ""}
+              </span>
               <span>{mode === "insert" ? "不会读取或预填编辑器选区" : "仅填入所选文件的纯文本"}</span>
             </div>
             <footer className="sr-footer">
@@ -492,7 +500,7 @@ export default function SpeakerRecognitionModal({
                       )}
                       {block.ai?.needs_confirmation && (
                         <div className="sr-candidates">
-                          <span>可能是：</span>
+                          <span>{(block.ai.candidates || []).length ? "可能是：" : "AI 拿不准，请在下拉里手动指定："}</span>
                           {(block.ai.candidates || []).map((name) => (
                             <button key={name} type="button" onClick={() => assignSpeaker(block.id, name)}>{name}</button>
                           ))}
@@ -593,6 +601,11 @@ export default function SpeakerRecognitionModal({
               <span>{mode === "import" ? "首次导入" : "插入到已保存光标"}</span>
               <strong>{blocks.length} 个文本块 · {markedCount} 个已标记</strong>
             </div>
+            {blocks.length - markedCount > 0 && (
+              <div className="sr-confirm-warning">
+                还有 <b>{blocks.length - markedCount}</b> 块没有指定角色。写回后这些行不带角色标签，会接在上一个角色后面继续生成。建议点「返回标记」补齐。
+              </div>
+            )}
             <div className="sr-preview-list">
               {blocks.map((block) => (
                 <div key={block.id} className="sr-preview-line">

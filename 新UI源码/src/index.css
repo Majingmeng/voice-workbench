@@ -3931,6 +3931,7 @@ td {
 .sr-paste-step textarea { flex: 1; min-height: 260px; resize: none; border: 1px solid #E3E4EE; border-radius: 16px; outline: none; padding: 18px; background: #FAFAFE; color: #303677; font-family: inherit; font-size: 14px; line-height: 1.8; }
 .sr-paste-step textarea:focus { border-color: #7139FF; box-shadow: 0 0 0 3px #EEE7FF; }
 .sr-paste-meta { display: flex; justify-content: space-between; gap: 16px; margin-top: 10px; color: #9295AD; font-size: 11px; }
+.sr-paste-meta .over { color: #C0392B; }
 .sr-footer { display: flex; align-items: center; justify-content: flex-end; gap: 10px; padding-top: 20px; }
 .sr-button { height: 40px; padding: 0 18px; border: 1px solid #E3E4EE; border-radius: 10px; background: #fff; color: #565D78; font-family: inherit; font-size: 13px; font-weight: 600; cursor: pointer; white-space: nowrap; }
 .sr-button.ghost:hover { background: #F7F7FC; }
@@ -4089,6 +4090,8 @@ td {
 .sr-confirm-step { flex: 1; min-height: 0; display: flex; flex-direction: column; padding: 20px 24px 24px; }
 .sr-confirm-summary { display: flex; justify-content: space-between; gap: 16px; margin-bottom: 12px; color: #626A85; font-size: 12px; }
 .sr-confirm-summary strong { color: #151948; font-weight: 500; }
+.sr-confirm-warning { margin-bottom: 12px; padding: 9px 12px; border-radius: 10px; background: #FFF2E3; color: #894B18; font-size: 12px; line-height: 18px; }
+.sr-confirm-warning b { color: #B4520D; }
 .sr-preview-list { flex: 1; min-height: 0; overflow-y: auto; padding: 12px 14px; border-radius: 12px; background: #F5F4FB; }
 .sr-preview-line { display: grid; grid-template-columns: auto minmax(0,1fr); gap: 8px; margin-bottom: 6px; font-size: 15px; line-height: 23px; }
 .sr-preview-line:last-child { margin-bottom: 0; }

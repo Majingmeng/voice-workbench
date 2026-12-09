@@ -26,7 +26,7 @@ pip install -r requirements.txt
 python app.py
 ```
 
-服务端启动需要本地 `config.json`，不在仓库里，找对接人要。
+本地运行还需要环境配置，仓库里不含，找对接人要。
 
 ## 规则
 
@@ -37,8 +37,4 @@ python app.py
 
 ## 同步方式
 
-每次部署 8767 成功后，源码会自动提交并推送到本仓库。部署失败时不会提交。
-
-```bash
-python deploy_sync.py _deploy_8767_xxx.py "改了什么"
-```
+本仓库保存工作台源码，源码变更会同步到这里，协作成员随时可以拉到当前版本。

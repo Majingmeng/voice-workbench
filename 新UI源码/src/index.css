@@ -3389,7 +3389,7 @@ td {
 }
 
 @media (max-width: 1100px) {
-  .header-actions .soft:first-child,
+  .header-actions .soft:first-child:not(.tour-entry),
   .header-actions .ghost,
   .user {
     display: none;
@@ -3446,7 +3446,10 @@ td {
     font-size: 16px;
   }
   .brand small,
-  .header-actions > :not(:last-child) {
+  .header-actions > :not(:last-child):not(.tour-entry) {
+    display: none;
+  }
+  .header .tour-entry span {
     display: none;
   }
   .header-actions {
@@ -4145,4 +4148,631 @@ td {
   .sr-create-modal, .sr-cancel-modal { max-width: calc(100vw - 28px); padding: 18px; }
   .sr-create-modal > footer, .sr-cancel-modal > footer { align-items: flex-start; flex-direction: column; }
   .sr-confirm-summary { flex-direction: column; gap: 4px; }
+}
+
+/* ==================== 新手引导：首次横滑卡片 + 界面遮罩指引 ==================== */
+.header .tour-entry {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.header .tour-entry b {
+  width: 17px;
+  height: 17px;
+  display: inline-grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #efe9ff;
+  color: #7139ff;
+  font-size: 12px;
+  font-weight: 700;
+  font-family: "Noto Sans SC:Bold", sans-serif;
+}
+
+.onb-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 3000;
+  display: grid;
+  place-items: center;
+  padding: 16px;
+  background: rgba(12, 10, 34, 0.62);
+  backdrop-filter: blur(6px);
+  animation: onbFade 0.22s ease-out;
+}
+@keyframes onbFade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.onb-dialog {
+  width: min(680px, 100%);
+  max-height: calc(100dvh - 32px);
+  display: flex;
+  flex-direction: column;
+  border-radius: 24px;
+  background: #fff;
+  box-shadow: 0 30px 80px rgba(23, 16, 62, 0.32);
+  overflow: hidden;
+  animation: onbRise 0.28s cubic-bezier(0.2, 0.9, 0.2, 1);
+}
+@keyframes onbRise {
+  from { opacity: 0; transform: translateY(14px) scale(0.985); }
+  to { opacity: 1; transform: none; }
+}
+
+.onb-dialog-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18px 20px 4px 24px;
+}
+.onb-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  height: 27px;
+  padding: 0 12px;
+  border-radius: 999px;
+  background: #f3eeff;
+  color: #6132dc;
+  font-family: "Noto Sans SC:Medium", sans-serif;
+  font-size: 12px;
+}
+.onb-badge i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #7139ff;
+  box-shadow: 0 0 0 3px rgba(113, 57, 255, 0.16);
+}
+.onb-x {
+  width: 30px;
+  height: 30px;
+  border: 0;
+  border-radius: 9px;
+  background: transparent;
+  color: #8d90a8;
+  font-size: 22px;
+  line-height: 1;
+  cursor: pointer;
+}
+.onb-x:hover {
+  background: #f5f4fb;
+  color: #151948;
+}
+
+.onb-track {
+  display: flex;
+  height: 342px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  scroll-behavior: smooth;
+}
+.onb-track::-webkit-scrollbar { display: none; }
+
+.onb-slide {
+  flex: 0 0 100%;
+  width: 100%;
+  scroll-snap-align: center;
+  display: flex;
+  flex-direction: column;
+  padding: 12px 24px 0;
+  box-sizing: border-box;
+}
+.onb-art {
+  height: 200px;
+  display: grid;
+  place-items: center;
+  border-radius: 18px;
+  background: linear-gradient(160deg, #f7f4ff 0%, #f3f9fc 100%);
+  overflow: hidden;
+}
+.onb-art svg {
+  height: calc(100% - 24px);
+  width: auto;
+  max-width: 96%;
+}
+.onb-hl-dot {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: onbPulse 1.9s ease-in-out infinite;
+}
+.onb-hl-dot2 {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: onbPulse 1.9s ease-in-out infinite 0.5s;
+}
+@keyframes onbPulse {
+  0%, 100% { opacity: 0.25; transform: scale(0.94); }
+  50% { opacity: 0.95; transform: scale(1.06); }
+}
+
+.onb-copy {
+  padding: 18px 4px 0;
+  position: relative;
+}
+.onb-index {
+  position: absolute;
+  right: 4px;
+  top: 14px;
+  font-family: "Noto Sans SC:Bold", sans-serif;
+  font-size: 34px;
+  line-height: 1;
+  color: #f0ebff;
+  letter-spacing: -1px;
+}
+.onb-copy h3 {
+  margin: 0 0 8px;
+  font-family: "Noto Sans SC:Medium", sans-serif;
+  font-size: 19px;
+  color: #151948;
+}
+.onb-copy p {
+  margin: 0;
+  max-width: 470px;
+  font-size: 13.5px;
+  line-height: 1.72;
+  color: #626a85;
+}
+
+.onb-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 20px 18px 24px;
+  border-top: 1px solid #f1eff9;
+  margin-top: 12px;
+}
+.onb-dots {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.onb-dots button {
+  width: 7px;
+  height: 7px;
+  padding: 0;
+  border: 0;
+  border-radius: 99px;
+  background: #ded9f0;
+  cursor: pointer;
+  transition: all 0.22s;
+}
+.onb-dots button.on {
+  width: 20px;
+  background: #7139ff;
+}
+.onb-foot-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.onb-ghost {
+  height: 36px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: #787c96;
+  font-size: 13px;
+  cursor: pointer;
+}
+.onb-ghost:hover {
+  background: #f5f4fb;
+  color: #151948;
+}
+.onb-primary {
+  height: 38px;
+  padding: 0 20px;
+  border: 1px solid #7139ff;
+  border-radius: 11px;
+  background: #7139ff;
+  color: #fff;
+  font-family: "Noto Sans SC:Medium", sans-serif;
+  font-size: 13.5px;
+  cursor: pointer;
+  transition: filter 0.18s, transform 0.18s;
+}
+.onb-primary:hover { filter: brightness(1.06); }
+.onb-primary:active { transform: translateY(1px); }
+.onb-nav {
+  width: 34px;
+  height: 34px;
+  border: 1px solid #e9e6f2;
+  border-radius: 10px;
+  background: #fff;
+  color: #4c5170;
+  font-size: 18px;
+  line-height: 1;
+  cursor: pointer;
+}
+.onb-nav:hover { border-color: #d9cdfb; color: #7139ff; }
+
+/* ---------- 遮罩 + 高亮 ---------- */
+.onb-tour {
+  position: fixed;
+  inset: 0;
+  z-index: 3000;
+  /* 遮罩只负责压暗，不挡鼠标：用户可以照常操作高亮处的真实控件 */
+  pointer-events: none;
+}
+.onb-mask {
+  position: fixed;
+  pointer-events: none;
+  background: rgba(9, 8, 26, 0.78);
+  transition: all 0.26s cubic-bezier(0.22, 0.9, 0.25, 1);
+}
+.onb-ring {
+  position: fixed;
+  background: transparent;
+  pointer-events: none;
+  border-radius: 12px;
+  outline: 2px solid #8b5cff;
+  box-shadow: 0 0 0 4px rgba(113, 57, 255, 0.18), 0 8px 30px rgba(113, 57, 255, 0.28);
+  transition: all 0.26s cubic-bezier(0.22, 0.9, 0.25, 1);
+  animation: onbRingPulse 2s ease-in-out infinite;
+}
+@keyframes onbRingPulse {
+  0%, 100% { box-shadow: 0 0 0 4px rgba(113, 57, 255, 0.18), 0 8px 30px rgba(113, 57, 255, 0.22); }
+  50% { box-shadow: 0 0 0 9px rgba(113, 57, 255, 0.07), 0 8px 34px rgba(113, 57, 255, 0.34); }
+}
+
+.onb-bubble {
+  position: fixed;
+  pointer-events: auto;
+  box-sizing: border-box;
+  padding: 16px 18px 14px;
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: 0 22px 60px rgba(15, 10, 45, 0.4);
+  transition: left 0.26s cubic-bezier(0.22, 0.9, 0.25, 1), top 0.26s cubic-bezier(0.22, 0.9, 0.25, 1);
+  animation: onbRise 0.24s ease-out;
+}
+.onb-bubble-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+.onb-step-dots {
+  display: flex;
+  gap: 5px;
+}
+.onb-step-dots i {
+  width: 16px;
+  height: 4px;
+  border-radius: 99px;
+  background: #ece8f8;
+}
+.onb-step-dots i.on { background: #7139ff; }
+.onb-step-dots i.done { background: #c9b6ff; }
+.onb-step-count {
+  font-size: 11px;
+  color: #a0a3b8;
+  font-variant-numeric: tabular-nums;
+}
+.onb-bubble h4 {
+  margin: 0 0 6px;
+  font-family: "Noto Sans SC:Medium", sans-serif;
+  font-size: 15.5px;
+  color: #151948;
+}
+.onb-bubble p {
+  margin: 0 0 12px;
+  font-size: 12.5px;
+  line-height: 1.7;
+  color: #626a85;
+}
+.onb-bubble-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.onb-bubble-actions .grow { flex: 1; }
+.onb-bubble-actions .onb-primary { height: 34px; padding: 0 16px; font-size: 13px; }
+.onb-bubble-actions .onb-ghost { height: 34px; padding: 0 8px; font-size: 12px; }
+.onb-bubble-actions .onb-nav { width: 32px; height: 32px; }
+
+.onb-arrow {
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  background: #fff;
+  transform: rotate(45deg);
+}
+.onb-arrow.side-bottom { top: -6px; left: 50%; margin-left: -6px; }
+.onb-arrow.side-top { bottom: -6px; left: 50%; margin-left: -6px; }
+.onb-arrow.side-right { left: -6px; top: 50%; margin-top: -6px; }
+.onb-arrow.side-left { right: -6px; top: 50%; margin-top: -6px; }
+.onb-arrow.side-center { display: none; }
+
+@media (max-width: 720px) {
+  .onb-track { height: 330px; }
+  .onb-art { height: 176px; }
+  .onb-copy h3 { font-size: 17px; }
+  .onb-copy p { font-size: 12.5px; }
+  .onb-index { font-size: 26px; }
+  .onb-bubble { width: min(340px, calc(100vw - 32px)) !important; }
+}
+
+/* 目标还没出现的等待态：气泡居中 + 虚线描边，提示先做上一步 */
+.onb-bubble.waiting {
+  border: 1px dashed #cfc4f5;
+  background: #fdfcff;
+}
+.onb-bubble.waiting h4 {
+  color: #4b3f7a;
+}
+
+/* ==================== 新功能上线轻量提醒（演示前的缓冲，不加遮罩） ==================== */
+.upd-card {
+  position: fixed;
+  right: 28px;
+  bottom: 28px;
+  z-index: 3200;
+  box-sizing: border-box;
+  width: min(374px, calc(100vw - 32px));
+  padding: 18px 20px 16px;
+  border: 1px solid #ece8f7;
+  border-radius: 18px;
+  /* 纯白不透明：半透明会让底层工作台的图标从白卡边角透出来 */
+  background: #fff;
+  box-shadow: 0 18px 50px rgba(23, 16, 62, 0.22), 0 2px 8px rgba(23, 16, 62, 0.08);
+  animation: updRise 0.42s cubic-bezier(0.2, 0.9, 0.2, 1) both;
+}
+@keyframes updRise {
+  from { opacity: 0; transform: translateY(18px) scale(0.97); }
+  to { opacity: 1; transform: none; }
+}
+.upd-card::before {
+  content: "";
+  position: absolute;
+  left: 18px;
+  right: 18px;
+  top: 0;
+  height: 3px;
+  border-radius: 0 0 3px 3px;
+  background: linear-gradient(90deg, #7139ff, #a879ff 55%, #e3d4ff);
+}
+.upd-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+.upd-card h3 {
+  margin: 0 0 8px;
+  font-family: "Noto Sans SC:Medium", sans-serif;
+  font-size: 18px;
+  color: #151948;
+}
+.upd-card p {
+  margin: 0 0 12px;
+  font-size: 12.5px;
+  line-height: 1.75;
+  color: #626a85;
+}
+.upd-steps {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 16px;
+  padding: 9px 11px;
+  border-radius: 10px;
+  background: #f7f5fd;
+}
+.upd-steps span {
+  font-family: "Noto Sans SC:Medium", sans-serif;
+  font-size: 11px;
+  color: #4b3f7a;
+}
+.upd-steps i {
+  font-style: normal;
+  font-size: 11px;
+  color: #b4a4e6;
+}
+.upd-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+}
+.upd-actions .onb-ghost { height: 38px; }
+.upd-actions .onb-primary { padding: 0 18px; }
+.upd-foot {
+  margin-top: 11px;
+  font-size: 11px;
+  color: #a0a3b8;
+  text-align: right;
+}
+@media (max-width: 720px) {
+  .upd-card { right: 16px; bottom: 16px; width: calc(100vw - 32px); padding: 16px; }
+  .upd-foot { text-align: left; }
+}
+
+/* ==================== 新功能演示（真实界面截图 + 高亮分步） ==================== */
+.onb-stage {
+  position: fixed;
+  inset: 0;
+  z-index: 3000;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  overflow-y: auto;
+  /* 完全不透明：半透明 + backdrop-filter 会让底层工作台的图标/色块从
+     白框与说明卡的边角透出来，看起来像碎三角和裂图占位符。
+     用纯 CSS 径向渐变做层次，不依赖底层内容。 */
+  background: radial-gradient(ellipse 900px 640px at 50% 43%, #2b2158 0%, #181239 56%, #0c0a20 100%);
+  animation: onbFade 0.2s ease-out;
+}
+.onb-stage-inner {
+  /* 用高度反推宽度，保证「截图 + 说明卡」在矮窗口里也放得下 */
+  width: min(940px, calc((100dvh - 250px) * 1.5556), calc(100vw - 40px));
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.onb-stage-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 4px;
+}
+.onb-stage-head .onb-x {
+  color: #d7d4e8;
+  background: rgba(255, 255, 255, 0.12);
+}
+.onb-stage-head .onb-x:hover {
+  background: rgba(255, 255, 255, 0.22);
+  color: #fff;
+}
+
+/* 真实界面截图窗口 */
+.od-window {
+  position: relative;
+  overflow: hidden;
+  padding: 0;
+  border-radius: 20px;
+  background: #fff;
+  box-shadow: 0 28px 70px rgba(15, 10, 45, 0.4), 0 0 0 1px rgba(255, 255, 255, 0.55);
+}
+.onb-shot {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1400 / 900;
+  overflow: hidden;
+}
+.onb-shot img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+/* 高亮：只保留描边 + 扩散光环，不写「点这里」 */
+.onb-hot {
+  position: absolute;
+  z-index: 3;
+  border-radius: 12px;
+  pointer-events: none;
+  animation: onbHot 1.9s ease-in-out infinite;
+}
+@keyframes onbHot {
+  0%, 100% {
+    box-shadow: 0 0 0 2.5px #7139ff, 0 0 0 7px rgba(113, 57, 255, 0.2),
+      0 10px 28px rgba(113, 57, 255, 0.26);
+  }
+  50% {
+    box-shadow: 0 0 0 2.5px #8b5cff, 0 0 0 13px rgba(113, 57, 255, 0.07),
+      0 12px 32px rgba(113, 57, 255, 0.34);
+  }
+}
+.onb-hot::after {
+  content: "";
+  position: absolute;
+  inset: -7px;
+  border-radius: 17px;
+  border: 2px solid rgba(113, 57, 255, 0.5);
+  animation: onbRing 1.9s ease-out infinite;
+  pointer-events: none;
+}
+@keyframes onbRing {
+  0% { transform: scale(0.97); opacity: 0.85; }
+  70% { transform: scale(1.06); opacity: 0; }
+  100% { transform: scale(1.06); opacity: 0; }
+}
+
+/* 第 1 步：把文本「粘贴」进输入框的动画 */
+.onb-paste-layer {
+  position: absolute;
+  z-index: 4;
+  box-sizing: border-box;
+  padding: 3.2% 2.2%;
+  pointer-events: none;
+  font-family: inherit;
+  color: #303677;
+}
+/* 整段「贴」进来：一次性淡入 + 轻微落位，不是逐字打字 */
+.onb-paste-line {
+  margin: 0 0 0.55em;
+  font-size: 15px;
+  line-height: 1.6;
+  white-space: nowrap;
+  overflow: hidden;
+  opacity: 0;
+  transform: translateY(-8px);
+  animation: onbPaste 0.5s cubic-bezier(0.2, 0.9, 0.25, 1) forwards;
+}
+@keyframes onbPaste {
+  0% { opacity: 0; transform: translateY(-8px); }
+  100% { opacity: 1; transform: none; }
+}
+.onb-paste-caret {
+  display: inline-block;
+  width: 2px;
+  height: 1em;
+  margin-left: 3px;
+  vertical-align: -0.16em;
+  background: #7139ff;
+  animation: onbCaret 0.85s step-end infinite;
+}
+@keyframes onbCaret {
+  0%, 49% { opacity: 1; }
+  50%, 100% { opacity: 0; }
+}
+
+/* 底部说明卡 */
+.onb-tip {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 18px;
+  padding: 14px 18px;
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: 0 16px 44px rgba(15, 10, 45, 0.3);
+}
+.onb-tip-left { min-width: 0; }
+.onb-tip-top {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 6px;
+}
+.onb-tip h4 {
+  margin: 0 0 4px;
+  font-family: "Noto Sans SC:Medium", sans-serif;
+  font-size: 15.5px;
+  color: #151948;
+}
+.onb-tip p {
+  margin: 0;
+  font-size: 12.5px;
+  line-height: 1.65;
+  color: #626a85;
+}
+.onb-tip-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: 0 0 auto;
+}
+
+@media (max-width: 720px) {
+  .onb-tip { align-items: stretch; flex-direction: column; }
+  .onb-tip-actions { justify-content: flex-end; }
+  .onb-paste-line { font-size: 11px; }
+}
+@media (max-height: 700px) {
+  .onb-tip { padding: 11px 14px; }
+  .onb-tip h4 { font-size: 14px; }
+  .onb-tip p { font-size: 11.5px; }
+  .onb-paste-line { font-size: 12px; }
 }

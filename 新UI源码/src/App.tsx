@@ -4,6 +4,14 @@ import { call } from "./api";
 import CreateVoicePage from "./CreateVoicePage";
 import SpeakerRecognitionModal, { type SpeakerRecognitionMode } from "./SpeakerRecognitionModal";
 import {
+  Onboarding,
+  UpdateNotice,
+  hasSeenOnboarding,
+  markOnboardingSeen,
+  hasDeferredOnboarding,
+  markOnboardingDeferred,
+} from "./Onboarding";
+import {
   type ScriptLine,
   type Caret,
   cleanInlineText,
@@ -87,12 +95,22 @@ function Brand() {
   );
 }
 
-function Header({ onOverlay }: { onOverlay: (value: Overlay) => void }) {
+function Header({
+  onOverlay,
+  onTour,
+}: {
+  onOverlay: (value: Overlay) => void;
+  onTour: () => void;
+}) {
   const rt = useRuntime();
   return (
     <header className="header">
       <Brand />
       <div className="header-actions">
+        <button className="soft tour-entry" onClick={onTour} title="看一遍说话人识别怎么用">
+          <b>?</b>
+          <span>新功能演示</span>
+        </button>
         <button className="soft" onClick={() => onOverlay("password")}>
           改密码
         </button>
@@ -640,10 +658,10 @@ function ScriptEditor({
   };
 
   return (
-    <section className="card script-card">
+    <section className="card script-card" data-tour="script-editor">
       <div className="card-title">
         <h2>配音脚本</h2>
-        <button className="manage-roles" onClick={() => onOverlay("roles")}>
+        <button className="manage-roles" data-tour="manage-roles" onClick={() => onOverlay("roles")}>
           <img src="/assets-cut/gear.svg" width={16} height={16} alt="" />
           管理角色
           <span className="manage-count">{allRoleNames.length}</span>
@@ -654,7 +672,7 @@ function ScriptEditor({
           清空
         </button>
         <input ref={fileRef} type="file" accept=".txt,.md,.text" hidden onChange={handleImport} />
-        <button className="ghost compact speaker-recognition-entry" type="button" title="先放置光标，再点击插入识别文本" onClick={() => openSpeakerRecognition("insert")}>
+        <button className="ghost compact speaker-recognition-entry" type="button" data-tour="speaker-entry" title="先放置光标，再点击插入识别文本" onClick={() => openSpeakerRecognition("insert")}>
           <span>＋</span> 插入识别文本
         </button>
         <button className="ghost compact" onClick={() => fileRef.current?.click()}>
@@ -674,7 +692,7 @@ function ScriptEditor({
       <div className={rolesExpanded ? "editor-tools expanded" : "editor-tools"}>
         <span>插入角色</span>
         <div className="quick-role-buttons">
-          <button className="quick-create-role" type="button" onClick={openQuickCreate}>
+          <button className="quick-create-role" type="button" data-tour="create-role" onClick={openQuickCreate}>
             <b>+</b>新建角色
           </button>
           {allRoleNames.map((role) => (
@@ -1093,6 +1111,7 @@ function GenerateBar({
         </div>
         <button
           className="primary"
+          data-tour="generate"
           disabled={rt.busy}
           onClick={async () => {
             setError("");
@@ -3190,6 +3209,9 @@ export default function App() {
   const rt = useRuntime();
   const [page, setPage] = useState<Page>("studio");
   const [overlay, setOverlay] = useState<Overlay>(null);
+  /** none → notice（轻量上线提醒）→ demo（5 步全屏演示） */
+  const [onboardPhase, setOnboardPhase] = useState<"none" | "notice" | "demo">("none");
+  const onboardCheckedRef = useRef(false);
   const toneInserterRef = useRef<(tone: string) => void>(() => undefined);
   const tagActionsRef = useRef<{
     apply: (mode: AiTagMode) => Promise<boolean>;
@@ -3226,16 +3248,47 @@ export default function App() {
     );
   }, [page, rt.roles, rt.aiTagMode, rt.isAdmin, rt.canCreateVoice]);
 
+  // 首次进入配音页先弹「新功能上线」小提醒，由用户决定要不要看演示；
+  // 看过的（localStorage）或本次会话说过「稍后再说」的都不再打扰。
+  useEffect(() => {
+    // 用 ref 记录“已检查过”，避免 setState 触发本 effect 的 cleanup 把自己排的定时器清掉
+    if (onboardCheckedRef.current) return;
+    if (!rt.ready) return;
+    if (rt.isHttp && !rt.loggedIn) return;
+    if (page !== "studio") return;
+    onboardCheckedRef.current = true;
+    if (hasSeenOnboarding() || hasDeferredOnboarding()) return;
+    const timer = window.setTimeout(() => setOnboardPhase("notice"), 1100);
+    return () => window.clearTimeout(timer);
+  }, [rt.ready, rt.loggedIn, rt.isHttp, page]);
+
   if (rt.isHttp && !rt.loggedIn) return <LoginPage setPage={setPage} />;
 
   return (
     <div className="app-shell">
-      <Header onOverlay={setOverlay} />
+      <Header onOverlay={setOverlay} onTour={() => setOnboardPhase("demo")} />
       <div className="workspace">
         <Sidebar page={page} setPage={setPage} />
         <main className="content">{content}</main>
       </div>
       <ToastStack />
+      {onboardPhase === "notice" && (
+        <UpdateNotice
+          onStart={() => setOnboardPhase("demo")}
+          onLater={() => {
+            markOnboardingDeferred();
+            setOnboardPhase("none");
+          }}
+        />
+      )}
+      {onboardPhase === "demo" && (
+        <Onboarding
+          onFinish={() => {
+            markOnboardingSeen();
+            setOnboardPhase("none");
+          }}
+        />
+      )}
       {overlay && (
         <OverlayContent
           overlay={overlay}

@@ -384,6 +384,7 @@ export default function SpeakerRecognitionModal({
             {fileName && <div className="sr-file-filled">{fileName} · 已填入</div>}
             <textarea
               id="sr-source"
+              data-tour="sr-source"
               value={source}
               onChange={(event) => setSource(event.target.value)}
               placeholder="在这里粘贴需要识别说话人的文本。&#10;支持中英文弯引号、直引号；跨行引号会先配对。"
@@ -401,6 +402,7 @@ export default function SpeakerRecognitionModal({
               <button
                 type="button"
                 className="sr-button primary"
+                data-tour="sr-split"
                 disabled={!source.trim()}
                 onClick={() => {
                   const next = splitSpeakerBlocks(source);
@@ -566,7 +568,7 @@ export default function SpeakerRecognitionModal({
                   ))}
                 </div>
               )}
-              <button type="button" className="sr-new-role-button" onClick={() => beginCreate(`角色${String(allRoles.length + 1).padStart(2, "0")}`)}>＋ 新建角色</button>
+              <button type="button" className="sr-new-role-button" data-tour="sr-new-role" onClick={() => beginCreate(`角色${String(allRoles.length + 1).padStart(2, "0")}`)}>＋ 新建角色</button>
             </aside>
 
             <footer className="sr-footer mark-footer">
@@ -576,7 +578,7 @@ export default function SpeakerRecognitionModal({
               </div>
               <div className="sr-footer-actions">
                 <button type="button" className="sr-button ghost" onClick={requestClose}>取消</button>
-                <button type="button" className="sr-button ghost" disabled={aiBusy || !selected.size} onClick={runAi}>
+                <button type="button" className="sr-button ghost" data-tour="sr-ai" disabled={aiBusy || !selected.size} onClick={runAi}>
                   {aiBusy ? "识别中…" : error ? "重试 AI 识别" : `AI 识别选中的 ${selected.size} 块`}
                 </button>
                 {blocks.some((block) => block.ai) && (
@@ -585,6 +587,7 @@ export default function SpeakerRecognitionModal({
                 <button
                   type="button"
                   className="sr-button primary"
+                  data-tour="sr-apply"
                   disabled={!selected.size}
                   onClick={() => (blocks.some((block) => block.ai) ? acceptAllAi(true) : goConfirm())}
                 >

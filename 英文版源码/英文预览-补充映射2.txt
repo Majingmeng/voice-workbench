@@ -1,0 +1,201 @@
+"默认" ||| "Default"
+撤销 ||| Undo
+整篇合并失败，已保留 {files.length} 个分段文件，可逐段播放或下载。 ||| Full merge failed; {files.length} parts kept. Play or download them individually.
+第 {index + 1} 段 ||| Part {index + 1}
+↓ {hasMerged ? "下载整篇" : "下载"} ||| ↓ {hasMerged ? "Download full audio" : "Download"}
+下载{selected.merged_file?.url && !selected.merged_file?.error ? "整篇" : "音频"} ||| Download{selected.merged_file?.url && !selected.merged_file?.error ? "Full" : "Audio"}
+管理员默认拥有全部音色权限，不可修改 ||| Admins have all voice permissions by default and cannot be changed
+点击取消 ||| Click to remove
+点击开启 ||| Click to enable
+点击关闭 ||| Close
+新密码至少 6 位，或者留空不改密码 ||| New password must be at least 6 characters, or leave blank to keep it
+删除失败 ||| Delete failed
+新密码（留空不修改） ||| New password (leave blank to keep)
+总点数 ||| Total credits
+总点数 {usage.reduce((n, x) => n + (x.points || 0), 0).toLocaleString("zh-CN")} 点　· ||| Total credits {usage.reduce((n, x) => n + (x.points || 0), 0).toLocaleString("en-US")} pts ·
+壳通道异常就到此为止，避免再触发被吞的网页下载 ||| Shell channel error; stop here to avoid a swallowed web download
+/失败|错误|没有可|无法/.test(message) ||| /fail|error|could not|nothing to|unable|invalid/i.test(message)
+/成功|完成|已就绪|已导入|已保存|已写入|已导出|已应用|已下载/.test(message) ||| /success|done|ready|imported|saved|written|exported|applied|downloaded|connected/i.test(message)
+角色保存失败：本地存储不可用 ||| Could not save characters: local storage unavailable
+本地单机版视为拥有者 ||| Local desktop build is treated as owner
+先生成角色并分配音色，再生成 ||| Generate characters and assign voices first
+未配置角色 ||| No characters configured
+缺少角色标签 ||| Missing character tag
+notify("已保存到 " + r.path) ||| notify("Saved to " + r.path)
+!/取消/.test(r.error) ||| !/cancel/i.test(r.error)
+下载失败 ||| Download failed
+"中文" ||| "Chinese"
+"男性" ||| "Male"
+"中年" ||| "Middle-aged"
+"老年" ||| "Older"
+即时语音克隆 ||| Instant Voice Cloning
+✓ 上传成功 ||| ✓ Uploaded
+超过 10MB，请更换文件 ||| Over 10 MB, choose another file
+读取失败 ||| Could not read file
+时长不足 10 秒 · 请更换 ||| Under 10 seconds · choose another
+音色创建成功，已加入音色列表 ||| Voice created and added to your voice list
+音色 ID 已复制 ||| Voice ID copied
+复制失败，请手动选中 ID ||| Copy failed; select the ID manually
+"上传音频", "音色信息", "完成 / 试听" ||| "Upload audio", "Voice info", "Done / Preview"
+上传音频样本 ||| Upload audio samples
+点击选择音频文件，或拖拽到此处 ||| Click to choose audio files, or drag them here
+音色创建成功 · {created.name} ||| Voice created · {created.name}
+音色 ID ||| Voice ID
+已复制 ||| Copied
+复制ID ||| Copy ID
+试听不同场景 ||| Preview different scenes
+正在生成试听 ||| Generating preview
+音频生成需要一些时间，请耐心等待 ||| Audio generation takes a moment, please wait
+生成完成后即可播放和下载 ||| Play and download once generation is done
+再克隆一个 ||| Clone another
+"低" : guidance > 66 ? "高" : "中等" ||| "Low" : guidance > 66 ? "High" : "Medium"
+已生成 3 个候选音色 ||| Generated 3 voice candidates
+音色已保存，已加入音色列表 ||| Voice saved and added to your voice list
+候选音色${i + 1}.mp3 ||| voice-candidate-${i + 1}.mp3
+已复制试听文本 ||| Preview text copied
+复制失败 ||| Copy failed
+用提示词设计音色 ||| Design a voice with a prompt
+提示词 <b>*</b> ||| Prompt <b>*</b>
+最佳实践： ||| Best practice:
+预览文本 <b>*</b> ||| Preview text <b>*</b>
+生成预览文本 ||| Generate preview text
+<img src={`${A}/cv-gear.svg`} width={16} height={18} alt="" /> 设置 ||| <img src={`${A}/cv-gear.svg`} width={16} height={18} alt="" /> Settings
+引导强度 ||| Guidance
+更自由发挥 ||| More freedom
+更贴合提示词 ||| Closer to prompt
+数值越低越自由发挥，越高越贴合提示词。 ||| Lower values give more freedom; higher values follow the prompt more closely.
+从想象到专属音色 ||| From an idea to your own voice
+01&nbsp; 描述声音与试听文本 ||| 01&nbsp; Describe the voice and preview text
+本次将消耗 <b ||| This will use <b
+生成音色 ||| Generate voice
+Generation Result · 选一个音色 ||| Generation result · pick a voice
+复制试听文本 ||| Copy preview text
+重新生成 ||| Regenerate
+试听后选择一个音色，再填写名称保存（会占一个音色槽位）。重新生成将再次消耗 {chars} 字符额度。 ||| Pick a voice after previewing, then name and save it (uses one voice slot). Regenerating will use another {chars} characters.
+音色 {i + 1} ||| Voice {i + 1}
+下载试听样音 ||| Download preview sample
+<b>试听文本</b> ||| <b>Preview text</b>
+✓ 已选择 ||| ✓ Selected
+选择此音色 ||| Choose this voice
+保存音色 ||| Save voice
+已选择音色 {picked + 1} · 保存后将加入工作台音色列表 ||| Voice {picked + 1} selected · saving adds it to the Workbench voice list
+音色名称 <b>*</b> ||| Voice name <b>*</b>
+例如：Evil Ogre - 反派 ||| e.g. Evil Ogre - villain
+<span>描述</span> ||| <span>Description</span>
+将占用 1 个音色槽位 ||| Uses 1 voice slot
+◌  保存中… ||| ◌  Saving…
+已保存 {savedName} · 已加入音色列表，最近一次试听已保留 ||| Saved {savedName} · added to the voice list; the latest preview is kept
+再设计一个 ||| Design another
+新功能上线提醒 ||| New feature notice
+本次更新 · 新功能 ||| This update · new feature
+aria-label="关闭" ||| aria-label="Close"
+说话人识别上线了 ||| Speaker recognition is here
+贴进原文，AI 会按引号切分、认出每句话是谁说的；剧本里没建过的角色，可以就地创建并绑定音色。 ||| Paste your text: AI splits it by quotation marks and works out who says each line. Characters not yet in the script can be created and assigned a voice on the spot.
+<span>切分</span><i>→</i><span>AI 认人</span><i>→</i><span>补新角色</span><i>→</i><span>写回编辑器</span> ||| <span>Split</span><i>→</i><span>AI identify</span><i>→</i><span>Add characters</span><i>→</i><span>Write back</span>
+稍后再说 ||| Later
+看 1 分钟演示 ||| Watch the 1-minute tour
+把原文贴进来 ||| Paste your text
+小说原文、台词稿都行。粘贴后按引号自动切成一条条，原文和引号都会保留。 ||| Novel text or dialogue scripts both work. Pasting splits the text into blocks by quotation marks; both the original text and quotes are kept.
+按引号切成对白和旁白 ||| Split into dialogue and narration by quotes
+真实界面里这一步点「切分并继续」；演示中不用操作，点右下角「下一步」继续看就好。 ||| In the real UI you click 'Split and continue' here. In this tour you don't need to do anything — just click 'Next' at the bottom right.
+勾选后让 AI 认人 ||| Select blocks to let AI identify speakers
+默认全选。真实界面点「AI 识别」，AI 按上下文把每句话分给对应角色，拿不准的会标成待确认。 ||| All blocks are selected by default. In the real UI, click 'AI Recognize': AI assigns each line to a character using context, and marks uncertain ones as To confirm.
+没建过的角色，一键添加 ||| Add characters you haven't created yet
+AI 发现剧本里没有的角色，会列在右侧「发现新角色」。点「创建并选音色」就能建好并绑定音色，不用跳出去。 ||| Characters AI finds that aren't in the script are listed on the right under 'New characters found'. Click 'Create and assign voice' to create and bind one without leaving the page.
+确认写回 ||| Confirm and write back
+确认页看一遍分配结果，点「导入到编辑器」（或「插入到光标处」），角色标签就写进编辑器，直接能生成语音。 ||| Review the assignments on the confirm page, then click 'Import to editor' (or 'Insert at cursor'). Character tags are written into the editor and you can generate audio right away.
+识别说话人界面 ||| Speaker recognition screen
+新功能 · 说话人识别 ||| New feature · Speaker recognition
+跳过 ||| Skip
+aria-label="上一步" ||| aria-label="Previous"
+{last ? "知道了" : "下一步"} ||| {last ? "Got it" : "Next"}
+角色 ${clean} 已存在 ||| Character ${clean} already exists
+请选择一个可用音色 ||| Please choose an available voice
+未验证音色不能绑定，请换一个 ||| Unverified voices cannot be assigned. Choose another one.
+已修改 ${name} 的音色，确认写回后生效 ||| Changed the voice for ${name}; takes effect when you confirm the write-back
+已添加角色 ${name}，确认写回后生效 ||| Added character ${name}; takes effect when you confirm the write-back
+本次勾选的文本共 ${selectedChars} 字符，超过 AI 单次 60000 字符上限。请取消勾选部分块，或分批识别。 ||| The selected text is ${selectedChars} characters, over the 60,000-character limit for one AI call. Deselect some blocks or run recognition in batches.
+识别失败，粘贴的原文已保留。可重试，或继续手动标记。 ||| Recognition failed; your pasted text is kept. Retry, or keep labeling manually.
+AI 没有返回可用建议，请重试或手动标记 ||| AI returned no usable suggestions. Retry or label manually.
+AI 识别完成：${summary.total} 块建议已生成，其中 ${summary.filled} 块已自动填好说话人 ||| AI recognition done: ${summary.total} suggestions generated, ${summary.filled} blocks auto-assigned to speakers
+识别说话人 · AI 建议 ||| Identify Speakers · AI suggestions
+识别说话人 · 切分与标记 ||| Identify Speakers · Split & label
+识别说话人 · 确认导入 ||| Identify Speakers · Confirm import
+识别说话人 · 确认插入 ||| Identify Speakers · Confirm insert
+在独立窗口内粘贴纯文本，按引号切成对话和旁白候选块。 ||| Paste plain text in this window; it is split into dialogue and narration blocks by quotation marks.
+已按引号切分为 ${blocks.length} 块，可手动指定，也可让 AI 建议。 ||| Split into ${blocks.length} blocks by quotes. Assign speakers manually or let AI suggest them.
+确认角色和文本后，写回标准角色标签；原文及引号保持不变。 ||| Confirm characters and text, then write back standard character tags. The original text and quotes stay unchanged.
+插入位置已保存 ||| Insert position saved
+1 粘贴文本 ||| 1 Paste text
+2 切分与标记 ||| 2 Split & label
+3 确认写回 ||| 3 Confirm & write back
+需要识别的文本 ||| Text to identify
+· 已填入 ||| · Filled in
+在这里粘贴需要识别说话人的文本。&#10;支持中英文弯引号、直引号；跨行引号会先配对。 ||| Paste the text whose speakers you want to identify here.&#10;Both curly and straight quotes (Chinese and English) are supported; quotes spanning lines are paired first.
+{source.length} 字符 · 原文和引号都会保留 ||| {source.length} characters · original text and quotes are kept
+（已超过 AI 单次 6 万字符上限，建议分批识别） ||| (Over the 60,000-character single-call AI limit; run recognition in batches)
+不会读取或预填编辑器选区 ||| Does not read or pre-fill the editor selection
+仅填入所选文件的纯文本 ||| Only the plain text of the chosen file is filled in
+没有可切分的文本 ||| No text to split
+仅选未标记 ||| Select unmarked only
+仅选对话 ||| Select dialogue only
+仅选旁白 ||| Select narration only
+批量指定 ||| Bulk assign
+选择角色… ||| Choose a character…
+AI 识别完成：{aiSummary.total} 块已给出建议 ||| AI recognition done: {aiSummary.total} blocks suggested
+，${aiSummary.filled} 块已自动填好说话人 ||| , ${aiSummary.filled} blocks auto-assigned to speakers
+，${aiSummary.pending} 块待你确认 ||| , ${aiSummary.pending} blocks need your confirmation
+，${aiSummary.newRoles} 个新角色待创建并绑定音色 ||| , ${aiSummary.newRoles} new characters to create and bind
+aria-label="收起提示" ||| aria-label="Collapse notice"
+请先勾选要处理的文本块，或点「全选」。 ||| Select the text blocks to process first, or click 'Select all'.
+<span>选</span><span>类型</span><span>原文与 AI 建议</span><span>说话人</span> ||| <span>Pick</span><span>Type</span><span>Original & AI suggestion</span><span>Speaker</span>
+选择第 ${index + 1} 块 ||| Select block ${index + 1}
+{block.kind === "dialogue" ? "对话" : "旁白"} ||| {block.kind === "dialogue" ? "Dialogue" : "Narration"}
+{block.ai.needs_confirmation ? "待确认" : "AI 建议"} ||| {block.ai.needs_confirmation ? "To confirm" : "AI suggestion"}
+新角色 ||| New character
+AI 建议：{block.ai.speaker} · 创建并绑定音色后可用 ||| AI suggestion: {block.ai.speaker} · available after creating and binding a voice
+可能是： ||| Could be:
+AI 拿不准，请在下拉中手动指定。 ||| AI is unsure; pick one from the dropdown manually.
+第 ${index + 1} 块说话人 ||| Speaker for block ${index + 1}
+<option value="">未指定</option> ||| <option value="">Unassigned</option>
+已有角色 ||| Existing characters
+旁白也是普通角色 ||| Narration is an ordinary character
+<b>旁白尚未创建</b><small>添加为普通角色，并单独绑定音色。</small> ||| <b>Narration not created yet</b><small>Add it as an ordinary character and give it its own voice.</small>
+＋ 添加旁白 ||| ＋ Add narration
+修改 ${role.name} 的音色 ||| Change voice for ${role.name}
+改音色 ||| Change voice
+还没有角色，可从左侧下拉新建。 ||| No characters yet. Create one from the dropdown on the left.
+个文本块 ||| text blocks
+共 {blocks.length} 块 · 已选 {selected.size} 块 · 已标记 {markedCount} 块 ||| {blocks.length} blocks · {selected.size} selected · {markedCount} labeled
+{aiBusy ? "识别中…" : error ? "重试 AI 识别" : `AI 识别选中的 ${selected.size} 块`} ||| {aiBusy ? "Recognizing…" : error ? "Retry AI Recognize" : `AI Recognize ${selected.size} selected blocks`}
+清除建议 ||| Clear suggestions
+全部接受并继续 ||| Accept all & continue
+首次导入 ||| First import
+插入到已保存光标 ||| Insert at saved cursor
+{blocks.length} 个文本块 · {markedCount} 个已标记 ||| {blocks.length} text blocks · {markedCount} labeled
+还有 <b>{blocks.length - markedCount}</b> 块没有指定角色。写回后这些行不带角色标签，会接在上一个角色后面继续生成。建议点「返回标记」补齐。 ||| <b>{blocks.length - markedCount}</b> blocks have no character assigned. Lines written back without a character tag will continue under the previous character. Go 'Back to labeling' to fill them in.
+{block.speaker || "未指定"}: ||| {block.speaker || "Unassigned"}:
+${blocks.length} 个文本块将导入空编辑器；本次导入可一次撤销。 ||| ${blocks.length} text blocks will be imported into the empty editor; this import can be undone in one step.
+${blocks.length} 个文本块将插入到已保存的光标处；原有文本保留，本次插入可一次撤销。 ||| ${blocks.length} text blocks will be inserted at the saved cursor; existing text is kept and this insert can be undone in one step.
+{editingRoleId ? "修改角色音色" : "创建角色并选择音色"} ||| {editingRoleId ? "Change character voice" : "Create character & choose voice"}
+当前音色：${editingRole?.voice || "未绑定"}。选择新音色后，确认写回时生效。 ||| Current voice: ${editingRole?.voice || "Unbound"}. Takes effect after you confirm the write-back.
+旁白和其他角色一样，绑定自己的音色。 ||| Narration, like any other character, gets its own voice.
+为新角色选择音色，确认后才加入角色列表。 ||| Choose a voice for the new character; it joins the character list only after you confirm.
+{editingRoleId ? "修改音色" : "普通角色"} ||| {editingRoleId ? "Change voice" : "Ordinary character"}
+搜索音色名称或标签… ||| Search voice name or label…
+{disabled ? <em>未验证</em> : <strong>{selectedVoice ? "✓ 已选择" : "选择"}</strong>} ||| {disabled ? <em>Unverified</em> : <strong>{selectedVoice ? "✓ Selected" : "Choose"}</strong>}
+已选音色：{voices.find((voice) => voice.voice_id === createVoiceId)?.name || "未选择"} ||| Selected voice: {voices.find((voice) => voice.voice_id === createVoiceId)?.name || "None"}
+已选音色 ||| Selected voice
+未选择 ||| None
+<em>未验证</em> ||| <em>Unverified</em>
+{editingRoleId ? "确认修改音色" : createName === "旁白" ? "确认创建旁白" : "确认创建角色"} ||| {editingRoleId ? "Confirm voice change" : createName === "Narration" ? "Confirm narration" : "Confirm character"}
+要取消说话人识别吗？ ||| Cancel speaker recognition?
+取消后不会写入编辑器，也不会创建本次待确认的角色。 ||| Nothing is written to the editor, and the characters pending confirmation are not created.
+插入位置已保存；继续识别时保持原位置。 ||| Insert position saved; it stays put when you resume recognition.
+编辑器内容保持不变 ||| Editor content stays unchanged
+继续识别 ||| Continue recognition
+取消识别 ||| Cancel recognition
+返回 ||| Back
++ label + "权限" ||| + label + " permission"
+生成结果 · 选一个音色 ||| Generation Result · Pick a voice
+Generation Result · 选一个音色 ||| Generation Result · Pick a voice

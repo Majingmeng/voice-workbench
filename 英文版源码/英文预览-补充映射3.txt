@@ -1,0 +1,27 @@
+aria-label="去除背景噪音" ||| aria-label="Remove background noise"
+去除背景噪音 ||| Remove background noise
+最小 10 秒 · 最佳 3 分钟 ||| Min 10 s · best 3 min
+为获得最佳的克隆音色质量，请提供 3 分钟的音频样本 ||| For the best clone quality, provide 3 minutes of audio
+Next：填写音色信息 → ||| Next: Voice info →
+上传合规的音频后继续 ||| Upload valid audio to continue
+填写音色信息 ||| Voice info
+已上传 {files.filter((f) => f.ok).length} 个音频样本 · 共 {fmtDur(totalDur)} ||| Uploaded {files.filter((f) => f.ok).length} audio samples · {fmtDur(totalDur)} total
+名称 <b>*</b> ||| Name <b>*</b>
+例如：Luna - 女旁白 ||| e.g. Luna - female narration
+可选，备注角色或项目 ||| Optional: note the character or project
+<span>语言</span> ||| <span>Language</span>
+<span>口音</span> ||| <span>Accent</span>
+<span>性别</span> ||| <span>Gender</span>
+<span>年龄</span> ||| <span>Age</span>
+← 上一步 ||| ← Back
+创建成功后，音色会加入工作台现有音色列表。 ||| Once created, the voice joins your Workbench voice list.
+◌  创建中… ||| ◌  Creating…
+◌  正在创建音色…请稍候，请勿重复提交 ||| ◌  Creating voice… please wait, do not submit again
+{/* 299:847 —— 成功横条 + 右侧Voice ID / 复制 */} ||| {/* 299:847 — success banner + Voice ID / copy */}
+{/* 308:2 —— Play区加载态 */} ||| {/* 308:2 — Play area loading */}
+落到网页下载 ||| fall back to web download
+页面（Figma |||  page (Figma
+号稿） |||  spec)
+色值/字号/圆角取自 ||| Colors / type / radii from
+figma数据-17至28- ||| figma-data-17-28-
+主色 #7139FF · 文字 #151948 · 次要 #676D88 · 浅灰底 #FAFAFE ||| Primary #7139FF · text #151948 · secondary #676D88 · light bg #FAFAFE

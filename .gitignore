@@ -24,6 +24,48 @@
 !/新UI源码/vite.config.ts
 !/新UI源码/*.mjs
 
+# ---------- 英文双语版源码（2026-12-10 定版，独立受控目录） ----------
+# 逐文件显式放行，不用通配：即使以后有人把部署脚本/产物误放进本目录也不会被提交。
+!/英文版源码/
+!/英文版源码/src/
+!/英文版源码/README.md
+!/英文版源码/index.html
+!/英文版源码/package.json
+!/英文版源码/package-lock.json
+!/英文版源码/pnpm-lock.yaml
+!/英文版源码/tsconfig.json
+!/英文版源码/vite.config.ts
+!/英文版源码/preview_lang.js
+!/英文版源码/英文预览-准备.py
+!/英文版源码/英文预览-替换.py
+!/英文版源码/英文预览-微调.py
+!/英文版源码/英文预览-补充映射.txt
+!/英文版源码/英文预览-补充映射2.txt
+!/英文版源码/英文预览-补充映射3.txt
+!/英文版源码/英文版预览-生成onbShots.py
+!/英文版源码/生成中文语言指引图.py
+!/英文版源码/shot-onb-en.mjs
+!/英文版源码/shot-onb-lang.mjs
+!/英文版源码/shot-onb-lang-zh.mjs
+!/英文版源码/验证-下拉与英文演示.mjs
+!/英文版源码/验证-中文态下拉与指引.mjs
+!/英文版源码/验证-8766本地.mjs
+!/英文版源码/诊断-中文态.mjs
+!/英文版源码/本地验证8767.py
+!/英文版源码/生成8767部署产物.py
+!/英文版源码/src/App.tsx
+!/英文版源码/src/CreateVoicePage.tsx
+!/英文版源码/src/Onboarding.tsx
+!/英文版源码/src/SpeakerRecognitionModal.tsx
+!/英文版源码/src/api.ts
+!/英文版源码/src/index.css
+!/英文版源码/src/main.tsx
+!/英文版源码/src/onbShots.ts
+!/英文版源码/src/runtime.tsx
+!/英文版源码/src/scriptModel.ts
+!/英文版源码/src/speakerRecognition.ts
+!/英文版源码/src/vite-env.d.ts
+
 # ---------- 双重保险：这些无论如何不进 ----------
 nul
 config.json

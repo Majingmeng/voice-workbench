@@ -1,0 +1,209 @@
+看一遍说话人识别怎么用 ||| See how speaker recognition works
+新功能演示 ||| Feature Tour
+5 步演示 · 也可以随时点右上角「? 新功能演示」 ||| 5-step tour · reopen anytime via '? Feature Tour' in the top right
+创建音色 ||| Create Voice
+未登录 ||| Not signed in
+本地工作台 ||| Local Workbench
+（管理员） ||| (Admin)
+主导航 ||| Main navigation
+团队版 ||| Team
+配音工作台 ||| Voice Studio
+自然 · narration ||| Natural · narration
+深沉 · male ||| Deep · male
+温和 · female ||| Warm · female
+清晰 · male ||| Clear · male
+柔和 · female ||| Soft · female
+沉稳 · male ||| Steady · male
+年轻 · clear ||| Young · clear
+叙事 · mature ||| Narrative · mature
+先填角色名称 ||| Enter a character name first
+已有同名角色 ${name} ||| A character named ${name} already exists
+已创建角色 ${name} ||| Created character ${name}
+未设置 ||| Not set
+没有可重做的操作 ||| Nothing to redo
+没有可撤销的操作 ||| Nothing to undo
+脚本编辑器只接受文字，图片无法粘贴 ||| The script editor accepts text only; images cannot be pasted
+脚本是空的，先输入内容再生成标签 ||| The script is empty. Enter text before generating tags.
+正在用 AI 生成语气标签… ||| Generating tone tags with AI…
+正在按本地规则生成标签… ||| Generating tags with local rules…
+标签增强失败 ||| Tag enhancement failed
+本地规则没找到适合加标签的位置（它只认叹气/低语/停顿这类明确词），试试「AI 标签」或手动打 [xxx] ||| Local rules found no good spot for a tag (they only match clear cues like sigh / whisper / pause). Try AI Tags or type [xxx] manually.
+AI 没有加任何标签，原文已还原 ||| AI added no tags; the original text was restored.
+脚本已导入 ||| Script imported
+说话人识别结果已导入 ||| Speaker recognition result imported
+说话人识别结果已插入到原光标处 ||| Speaker recognition result inserted at the saved cursor
+没有可撤销的说话人识别操作 ||| No speaker recognition action to undo
+脚本是空的 ||| The script is empty
+脚本已导出到输出文件夹 ||| Script exported to the output folder
+配音脚本.txt ||| voice-script.txt
+已用浏览器下载导出脚本 ||| Script downloaded via the browser
+配音脚本 ||| Voice Script
+管理角色 ||| Manage Characters
+先放置光标，再点击插入识别文本 ||| Place the cursor first, then click to insert recognized text
+插入识别文本 ||| Insert Recognized Text
+参数 › ||| Parameters ›
+插入角色 ||| Insert Character
+新建角色 ||| New Character
+删除角色 ${role} ||| Delete character ${role}
+至少保留一个角色，删光了就没有音色可用来生成了 ||| Keep at least one character; without one there is no voice to generate with
+已删除角色 ${role} ||| Deleted character ${role}
+收起角色 ||| Collapse characters
+展开全部 ${allRoleNames.length} 个角色 ||| Expand all ${allRoleNames.length} characters
+光标处插入 · 自动换行 ||| Insert at cursor · auto wrap
+导入的文件需要识别说话人吗？ ||| Identify speakers in the imported file?
+文件已读取。要先识别说话人，还是按原方式直接导入？ ||| File loaded. Identify speakers first, or import it as-is?
+直接导入 ||| Import directly
+识别说话人 ||| Identify Speakers
+角色名称 ||| Character name
+角色音色 ||| Voice
+使用默认名称和音色，快速创建角色。 ||| Quick-create a character with a default name and voice.
+确认新增 ||| Add
+脚本编辑器只接受文字，不能拖入文件 ||| The script editor accepts text only; files cannot be dropped
+已导入 ${speakerFeedback.count} 个文本块 ||| Imported ${speakerFeedback.count} text blocks
+已插入到保存的光标处，原有文本保持不变 ||| Inserted at the saved cursor; existing text unchanged
+音频播放失败 ||| Audio playback failed
+下载整篇 ||| Download full audio
+下载第 ${activeSeg} 段 ||| Download part ${activeSeg}
+下载音频 ||| Download audio
+生成结果 ||| Result
+共 ${files.length} 段 · 已合成整篇 ||| ${files.length} parts · merged into one
+共 ${files.length} 段 ||| ${files.length} parts
+尚无生成结果 ||| No result yet
+整篇合并失败，已保留 ${files.length} 个分段文件，可逐段播放或下载。 ||| Full merge failed; ${files.length} parts kept. Play or download them individually.
+音频分段 ||| Audio segments
+整篇 ||| Full
+第 ${index + 1} 段 ||| Part ${index + 1}
+暂停音频 ||| Pause audio
+播放音频 ||| Play audio
+播放进度，点击跳转 ||| Playback progress, click to seek
+音量 ||| Volume
+打开输出文件夹失败 ||| Could not open the output folder
+打开输出文件夹 ||| Open output folder
+打开文件夹失败 ||| Could not open the folder
+不限额 ||| Unlimited
+${used.toLocaleString("zh-CN")} · 不限额 ||| ${used.toLocaleString("en-US")} · Unlimited
+${used.toLocaleString("zh-CN")} / ${limit.toLocaleString("zh-CN")} 字符 ||| ${used.toLocaleString("en-US")} / ${limit.toLocaleString("en-US")} characters
+正在生成音频，请稍候… ||| Generating audio, please wait…
+· 速度 ${Number(rt.params.voice_settings.speed).toFixed(2)} ||| · Speed ${Number(rt.params.voice_settings.speed).toFixed(2)}
+个说话者 ||| speakers
+快捷标签 ||| Quick Tags
+本地处理中… ||| Processing locally…
+AI 生成中… ||| AI generating…
+本地标签 ||| Local Tags
+AI 标签 ||| AI Tags
+选择标签生成类型 ||| Select tag generation type
+生成失败 ||| Generation failed
+正在生成… ||| Generating…
+生成语音 ||| Generate Voice
+本月用量 ||| This month's usage
+稳定性 ||| Stability
+相似度 ||| Similarity
+风格夸张 ||| Style exaggeration
+速度 ||| Speed
+生成参数 ||| Parameters
+折叠生成参数 ||| Collapse parameters
+全局设置 · 不影响角色音色配置 ||| Global settings · does not change character voices
+生成模型 ||| Generation model
+说话者增强 ||| Speaker boost
+角色自动保存失败，下次刷新可能丢失 ||| Characters could not be auto-saved; changes may be lost on refresh
+没检测到角色标签：在句首插角色（或打「角色名:」），再生成 ||| No character tag detected. Insert a character at line start (or type 'Name:') before generating.
+已撤销上次标签操作 ||| Undid the last tag operation
+当前没有可撤销的标签操作 ||| No tag operation to undo
+已移除正文中的所有标签 ||| Removed all tags from the text
+正文中没有可移除的标签 ||| No tags to remove
+已保存 @${account.name} 的更改${pw ? "，新密码下次登录生效" : ""} ||| Saved changes for @${account.name}${pw ? " · new password takes effect at next sign-in" : ""}
+点数、密码或权限修改后，点击本行「保存更改」生效；未修改时不可用。新密码留空则不修改。 ||| Click 'Save changes' in this row after editing credits, password or permissions. Unavailable when unchanged. Leave the new password blank to keep it.
+两项音色权限可独立选择；管理员默认拥有全部音色权限，不可修改。权限修改后，对方刷新页面生效。 ||| The two voice permissions are independent. Admins have all voice permissions by default and cannot be changed. Permission changes take effect when the user refreshes.
+把账号与初始密码发给兼职即可；停用后立即无法生成，修改密码后需重新登录。 ||| Send the account and initial password to the contributor. Disabling stops generation immediately; a password change requires a new sign-in.
+该账号有 ${account.usage} 条生成记录，只能停用不能删除 ||| This account has ${account.usage} generation records; it can only be disabled, not deleted
+确定删除账号 @${account.name}？删除后无法恢复。 ||| Delete account @${account.name}? This cannot be undone.
+已删除账号 @${r.username} ||| Deleted account @${r.username}
+已保存 @${account.name} 的权限，对方刷新页面生效 ||| Saved permissions for @${account.name}; takes effect when the user refreshes
+账号 @${r.username} 已创建，把账号密码发给兼职就行 ||| Account @${r.username} created. Send the credentials to the contributor.
+${account.name} 每月点数 ||| ${account.name} · monthly credits
+即时克隆 ||| Instant Voice Cloning
+声音设计 ||| Voice Design
+创建音色权限 ||| Create Voice permission
+保存更改 ||| Save changes
+没有修改，不用保存 ||| No changes to save
+留空则不修改 ||| Leave blank to keep unchanged
+隐藏密码 ||| Hide password
+显示密码 ||| Show password
+隐藏新密码 ||| Hide new password
+显示新密码 ||| Show new password
+保存点数/密码/权限修改 ||| Save credits / password / permission changes
+删除该账号 ||| Delete this account
+配音点数 ||| Voice credits
+声音设计次数 ||| Voice Design runs
+总点数 = 配音点数 + 声音设计点数；IVC 克隆不扣点，CSV 导出同步包含各项点数。 ||| Total credits = voice credits + Voice Design credits; IVC cloning is free. CSV export includes each credit type.
+点数 = 实际提交给 11labs 的字符数 × 倍率（含声音设计预览文本；声音设计不计入音频时长） ||| Credits = characters submitted to 11labs x rate (includes Voice Design preview text; Voice Design does not count toward audio duration)
+工作量统计.csv ||| usage-report.csv
+${record.characters} 字符 · ${record.createdAt} ||| ${record.characters} characters · ${record.createdAt}
+${record.files?.length || 0} 段合并 ||| ${record.files?.length || 0} parts merged
+播放 ${record.filename} ||| Play ${record.filename}
+暂停 ${record.filename} ||| Pause ${record.filename}
+下载{selected.merged_file?.url && !selected.merged_file?.error ? "整篇" : "Audio"} ||| Download {selected.merged_file?.url && !selected.merged_file?.error ? "Full" : "Audio"}
+共 {visibleRecords.length} 条记录 ||| {visibleRecords.length} records
+累计时长 ||| Total duration
+最后生成 2026-11-20 13:42 ||| Last generated 2026-11-20 13:42
+配音：4,864 字符 · 耗时 46.2 秒　｜　声音设计：2 次 · 预览文本 620 字符 · 620 点 ||| Voice: 4,864 characters · 46.2 s　|　Voice Design: 2 runs · preview 620 characters · 620 credits
+生成完成 · ${(r.files || []).length} 个文件 · 耗时 ${r.elapsed}s ||| Done · ${(r.files || []).length} files · ${r.elapsed}s
+服务器返回异常（HTTP ${resp.status}） ||| Unexpected server response (HTTP ${resp.status})
+账号或密码不正确，请重新输入 ||| Incorrect account or password. Please try again.
+连接测试失败 ||| Connection test failed
+保存失败 ||| Save failed
+请输入 ElevenLabs API Key ||| Enter your ElevenLabs API Key
+前往 ElevenLabs → 头像 → API Keys 获取 ||| Get it from ElevenLabs → Avatar → API Keys
+ElevenLabs API Key（仅管理员可见） ||| ElevenLabs API Key (admin only)
+支持 mp3 / wav / m4a · 每个文件最多 10MB ||| mp3 / wav / m4a · up to 10 MB per file
+格式不支持，请用 mp3 / wav / m4a ||| Unsupported format. Use mp3 / wav / m4a.
+可上传多个音频文件，用更完整的样本还原声音。 ||| Upload several audio files for a more faithful voice sample.
+上传音频克隆，或用提示词设计一个新角色音色 ||| Clone from an audio sample, or design a new voice from a prompt
+描述你想象中的声音，一次获得 3 个候选。 ||| Describe the voice you imagine and get 3 candidates at once.
+第一句写清语言和方言；再写年龄、性别、音色、语气、语速；最后加 "Perfect audio quality" 提升清晰度。不要用 "reverb / echo / phone" 这类效果词。 ||| Start with language and accent, then age, gender, timbre, tone and pace. End with "Perfect audio quality" for clarity. Avoid effects words like "reverb / echo / phone".
+描述年龄、性别、口音、语气、语速、音质。 ||| Describe age, gender, accent, tone, pace and timbre.
+02&nbsp; 试听 3 个候选，选择一个 ||| 02&nbsp; Preview 3 candidates and pick one
+03&nbsp; 命名保存，加入音色列表 ||| 03&nbsp; Name and save to the voice list
+试听三个候选后，选择一个继续命名与保存。 ||| Preview the three candidates, then pick one to name and save.
+选择场景，使用刚创建的音色生成并播放试听。 ||| Pick a scene to generate a preview with the voice you just created.
+已加入音色列表，下面是不同场景的试听。 ||| Added to the voice list. Preview it across the scenes below.
+音色已可在配音工作台的音色下拉列表中使用。 ||| This voice is now available in the Voice Studio voice dropdown.
+字符额度 · 生成 3 个候选只扣一次 ||| Character quota · 3 candidates cost only one charge
+◌  正在生成 3 个候选…请稍候，请勿重复提交。 ||| ◌  Generating 3 candidates… please wait, do not submit again.
+保存失败：保留所选音色与表单，可重试。 ||| Save failed: your selected voice and form are kept, so you can retry.
+MP3 · 44.1 kHz · 示例音频信息 ||| MP3 · 44.1 kHz · sample audio info
+对话式 ||| Conversational
+旁白 ||| Narration
+有说服力的 ||| Persuasive
+信息性 ||| Informative
+美国口音 ||| American accent
+英国口音 ||| British accent
+英语 ||| English
+女性 ||| Female
+年轻 ||| Young
+无 ||| None
+我在此确认，我拥有上传和克隆这些声音样本所需的所有权利或同意，并且不会将平台生成的内容用于任何非法、欺诈或有害目的。我重申我有义务遵守 ElevenLabs 的服务条款、禁止内容和使用政策以及隐私政策。 ||| I confirm that I hold all rights or consents required to upload and clone these voice samples, and that I will not use platform-generated content for any unlawful, fraudulent or harmful purpose. I reaffirm my obligation to comply with the ElevenLabs Terms of Service, Prohibited Content and Usage Policies, and Privacy Policy.
+预览模式：请双击「启动工作台.bat」打开完整工作台 ||| Preview mode: double-click 'Launch Workbench.bat' to open the full workbench.
+当前是界面预览模式，未连接后端。请用「启动工作台.bat」打开。 ||| UI preview mode, no backend connected. Open 'Launch Workbench.bat'.
+本地后端未就绪，请关掉窗口重新打开工作台 ||| Local backend not ready. Close and reopen the workbench.
+后端接口 ${method} 不可用，关掉窗口重新打开工作台即可 ||| Backend method ${method} is unavailable. Close and reopen the workbench.
+useRuntime 必须在 RuntimeProvider 内使用 ||| useRuntime must be used inside RuntimeProvider
+出现次数 ||| Occurrences
+文本块 ||| Text blocks
+待确认 ||| To confirm
+全选 ||| Select all
+返回标记 ||| Back to labeling
+切分并继续 ||| Split and continue
+下一步 ||| Next
+发现新角色 ||| New characters found
+创建并选音色 ||| Create and assign voice
+导入到编辑器 ||| Import to editor
+插入到光标处 ||| Insert at cursor
+AI 识别 ||| AI Recognize
+撤销上次增强 ||| Undo last enhancement
+角色名: ||| Name:
+[语气提示词] ||| [tone hint]
+[标签名] ||| [tag name]
+叹气 ||| sigh
+低语 ||| whisper
+停顿 ||| pause

@@ -4150,6 +4150,138 @@ td {
   .sr-confirm-summary { flex-direction: column; gap: 4px; }
 }
 
+/* ==================== Figma 334 补设计回稿 · A 主稿精确化（2026-12-09） ====================
+   只改视觉，功能项一个不少、不新增可点击交互。
+   A 默认建议 334:982 为主稿；D 长文本窄矮窗 341:312 对照窄窗；其余 4 张仅用于验收状态切换。 */
+.speaker-recognition-modal.sr-mode-mark { width: min(1120px, calc(100vw - 48px)); }
+.sr-header { padding: 17px 24px 0; }
+.sr-header > div:first-child { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; }
+.sr-header h2 { margin: 0; font-size: 23px; line-height: 35px; }
+.sr-header p { font-size: 13px; line-height: 20px; }
+.sr-caret-saved { display: inline-flex; align-items: center; gap: 6px; align-self: flex-start; margin-top: 2px; padding: 0; border: 0; border-radius: 0; background: transparent; color: #626A85; font-size: 11px; line-height: 16.5px; font-weight: 400; }
+.sr-caret-saved i { width: 6px; height: 6px; flex: none; border-radius: 3px; background: #A5A0B7; }
+.sr-header-actions { gap: 12px; }
+.sr-header-actions > button { width: 34px; height: 34px; border: 1px solid #E9E6F2; border-radius: 8px; background: #fff; color: #6132DC; font-size: 20px; }
+.sr-header-actions > button:hover { background: #F5F4FB; }
+
+/* 步骤条：纯文字 + 箭头，不要三色胶囊 */
+.sr-steps { gap: 12px; padding: 9px 24px 10px; }
+.sr-steps span { padding: 0; border: 0; border-radius: 0; background: transparent; color: #626A85; font-size: 11px; line-height: 17px; font-weight: 500; }
+.sr-steps span.active { background: transparent; color: #6132DC; font-weight: 700; }
+.sr-steps span.done { background: transparent; color: #087A64; }
+.sr-steps i { width: auto; height: auto; background: none; }
+.sr-steps i::before { content: "›"; color: #626A85; font-size: 14px; line-height: 17px; }
+
+/* 左栏：纯文字快捷、浅紫完成条、紧凑表格行 */
+.sr-mark-main { padding: 10px 16px 0 24px; gap: 8px; }
+.sr-toolbar { padding-bottom: 0; }
+.sr-quick-select { gap: 15px; }
+.sr-quick-select button { height: auto; padding: 0; border: 0; border-radius: 0; background: transparent; color: #626A85; font-size: 12px; line-height: 18px; font-weight: 500; }
+.sr-quick-select button:hover { color: #6132DC; }
+.sr-quick-select .sr-quick-accent { color: #6132DC; font-weight: 700; }
+.sr-bulk { gap: 8px; color: #626A85; font-size: 11px; }
+.sr-bulk select { width: 124px; max-width: 124px; height: 30px; border: 1px solid #E9E6F2; border-radius: 8px; padding: 0 10px; background: #fff; color: #626A85; font-size: 12px; }
+.sr-success { height: 38px; margin-bottom: 0; padding: 0 10px; border-radius: 10px; background: #F0EAFF; color: #6132DC; font-size: 12px; line-height: 18px; }
+.sr-success-icon { width: 16px; height: 16px; border-radius: 8px; background: #6132DC; color: #fff; font-size: 10px; }
+.sr-success-close { color: #6132DC; font-size: 16px; }
+.sr-success-close:hover { background: #E7DCFF; }
+.sr-warning { margin-bottom: 0; }
+
+.sr-list-head { display: grid; grid-template-columns: 16px 43px minmax(0, 1fr) 154px; gap: 10px; align-items: center; height: 25px; padding: 0 10px; border-radius: 6px; background: #F3F2F8; color: #626A85; font-size: 10px; line-height: 15px; font-weight: 500; }
+.sr-block-list { padding: 0 12px 0 0; scrollbar-width: thin; scrollbar-color: #D9D3EE transparent; }
+.sr-block-list::-webkit-scrollbar { width: 6px; }
+.sr-block-list::-webkit-scrollbar-thumb { border-radius: 3px; background: #D9D3EE; }
+.sr-block-list::-webkit-scrollbar-thumb:hover { background: #B9AEE0; }
+/* Figma 341:3152：连续表格行 —— 无圆角、无斑马纹，相邻选中行的强调线首尾相接成一条整线 */
+.sr-block { grid-template-columns: 16px 43px minmax(0, 1fr) 154px; column-gap: 10px; row-gap: 3px; align-items: center; margin-bottom: 0; padding: 5px 10px; border: 0; border-bottom: 1px solid #EEEDF7; border-radius: 0; background: #fff; }
+.sr-block:nth-child(even) { background: #fff; }
+.sr-block.selected { position: relative; background: #FBF9FF; border-bottom-color: transparent; box-shadow: none; }
+/* bottom:-1px 跨过 1px 分隔线、圆角清零：连续选中时是「一条整线」，不是一段段短线 */
+.sr-block.selected::before { content: ""; position: absolute; left: 0; top: 0; bottom: -1px; width: 2px; border-radius: 0; background: #7139FF; }
+.sr-block > input { width: 16px; height: 16px; margin-top: 0; accent-color: #7139FF; }
+.sr-kind { width: 43px; justify-content: center; height: auto; padding: 2px 6px; border-radius: 5px; font-size: 10px; line-height: 16px; font-weight: 500; }
+.sr-kind.dialogue { background: #F0EAFF; color: #6132DC; }
+.sr-kind.narration { background: #F3F2F8; color: #626A85; }
+/* Figma 341:968：原文完整显示，长段落靠列表滚动视口承载，不折叠、无 hover 展开 */
+.sr-block-body p { grid-column: 3; margin: 0; color: #151948; font-size: 13px; line-height: 20px; white-space: pre-wrap; overflow-wrap: anywhere; }
+/* Figma 341:3161：「AI 建议」徽标与原文同行，浅紫底紫字；只有待确认才是橙色 */
+.sr-ai-badge { display: inline-block; margin-right: 6px; padding: 2px 6px; border-radius: 5px; background: #F0EAFF; color: #6132DC; font-size: 10px; line-height: 16px; font-weight: 500; vertical-align: 1px; }
+.sr-ai-badge.pending { background: #FFF2E3; color: #894B18; }
+.sr-new-badge { display: inline-block; margin-right: 6px; padding: 2px 6px; border-radius: 5px; background: #F0EAFF; color: #6132DC; font-size: 10px; line-height: 16px; font-weight: 500; vertical-align: 1px; }
+.sr-ai-hint { grid-column: 3; margin-top: 0; color: #6132DC; font-size: 11px; line-height: 16px; }
+.sr-candidates { grid-column: 3; margin-top: 0; color: #894B18; font-size: 11px; }
+.sr-candidates button { border: 1px solid #E9E6F2; border-radius: 6px; background: #fff; color: #6132DC; }
+/* Figma 341:3165：已指定说话人 = 浅紫底 + 紫边 + 紫字；未指定 = 白底灰字 */
+.sr-speaker-select { grid-column: 4; width: 154px; height: 30px; border: 1px solid #E9E6F2; border-radius: 8px; padding: 0 10px; background: #fff; color: #626A85; font-size: 12px; line-height: 18px; }
+.sr-speaker-select.bound { border-color: #CBB8FF; background: #F0EAFF; color: #6132DC; font-weight: 500; }
+
+/* 右栏：白底 + 仅一条左分隔线，实线卡片，整行浅紫按钮 */
+/* grid 列宽必须和右栏 width 一致，否则右栏内容会被 overflow 裁掉 */
+.sr-mark-step { grid-template-columns: minmax(0, 1fr) 286px; }
+.sr-role-panel { width: 286px; padding: 12px 16px 10px; border-left: 1px solid #EEEDF7; border-radius: 0; background: #fff; }
+.sr-role-panel-title { margin-bottom: 4px; }
+.sr-role-panel-title h3 { font-size: 14px; line-height: 22px; font-weight: 700; }
+.sr-role-panel-title p { color: #626A85; font-size: 11px; line-height: 17px; }
+.sr-role-list { gap: 5px; }
+.sr-role-item { gap: 8px; padding: 6px 8px; border: 1px solid #E9E6F2; border-radius: 10px; background: #fff; }
+.sr-role-dot { width: 8px; height: 8px; flex-basis: 8px; }
+.sr-role-item b { color: #151948; font-size: 12px; line-height: 18px; font-weight: 700; }
+.sr-role-item small { color: #626A85; font-size: 10px; line-height: 15px; }
+.sr-role-edit { height: 24px; padding: 0 12px; border: 1px solid #E9E6F2; border-radius: 8px; background: #fff; color: #6132DC; font-size: 11px; }
+.sr-role-edit:hover { background: #F5F4FB; }
+.sr-narrator-create { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-bottom: 5px; padding: 6px 8px 7px; border: 1px solid #E9E6F2; border-radius: 10px; background: #fff; }
+.sr-narrator-create > span:nth-child(2) { flex: 1 1 auto; min-width: 0; }
+.sr-narrator-create > button { width: 100%; height: 28px; border: 0; border-radius: 8px; background: #F0EAFF; color: #6132DC; font-size: 11px; }
+.sr-discovered { margin-top: 10px; padding-top: 8px; border-top: 1px solid #EEEDF7; }
+.sr-discovered h4 { margin: 0 0 6px; color: #151948; font-size: 14px; line-height: 22px; font-weight: 700; }
+.sr-discovered > button { display: flex; flex-direction: column; align-items: stretch; gap: 5px; width: 100%; margin-bottom: 5px; padding: 6px 8px 7px; border: 1px solid #E9E6F2; border-radius: 10px; background: #fff; }
+/* Figma 341:1339：角色名 13/19 Bold，块数 10/15 Regular，按钮 11/16.5 Medium。
+   组件里角色名是 > button > span 的纯文本节点而非 <b>，旧写法 .sr-discovered b 是死规则，字号一直没被管住。 */
+.sr-discovered > button > span { display: flex; align-items: center; justify-content: space-between; gap: 6px; color: #151948; font-size: 13px; line-height: 19px; font-weight: 700; }
+.sr-discovered small { margin: 0; color: #626A85; font-size: 10px; line-height: 15px; font-weight: 400; }
+.sr-discovered em { display: flex; align-items: center; justify-content: center; height: 28px; border-radius: 8px; background: #F0EAFF; color: #6132DC; font-size: 11px; line-height: 16.5px; font-weight: 500; }
+.sr-new-role-button { width: 100%; height: 28px; margin-top: 8px; border: 1px solid #E9E6F2; border-radius: 8px; background: #fff; color: #6132DC; font-size: 11px; }
+
+/* 底部：统计靠左，文字按钮 2 + 次按钮 1 + 主按钮 1 */
+.mark-footer { padding: 12px 24px; }
+.sr-stats { flex: 1; color: #626A85; font-size: 11px; line-height: 17px; }
+.sr-footer-actions { gap: 12px; }
+.mark-footer .sr-footer-actions .sr-button { height: 36px; padding: 0 12px; border-radius: 8px; font-size: 13px; line-height: 20px; }
+.mark-footer .sr-footer-actions .sr-button.ghost { border: 0; background: transparent; color: #626A85; }
+.mark-footer .sr-footer-actions .sr-button.ghost:hover { background: #F5F4FB; }
+.mark-footer .sr-footer-actions .sr-button.ghost[data-tour="sr-ai"] { border: 1px solid #E9E6F2; background: #fff; color: #6132DC; }
+/* 全局 .primary 是 #7739ff !important，设计稿弹窗主按钮用 #7139FF，需要同等权重覆盖 */
+.mark-footer .sr-footer-actions .sr-button.primary { border: 0; background: #7139FF !important; color: #fff; font-weight: 700; }
+.mark-footer .sr-footer-actions .sr-button:disabled { border-color: #EEEDF4 !important; background: #EEEDF4 !important; color: #777B93 !important; }
+
+/* D 稿 960×740：右栏完整铺到列表下方，列表固定高度内滚，整块由 .sr-mark-step 统一滚动，底部栏常驻 */
+@media (max-width: 980px) {
+  .speaker-recognition-modal, .speaker-recognition-modal.sr-mode-paste, .speaker-recognition-modal.sr-mode-confirm, .speaker-recognition-modal.sr-mode-mark { width: calc(100vw - 28px); height: calc(100dvh - 28px); max-height: calc(100dvh - 28px); }
+  .sr-mark-step { display: flex; flex-direction: column; overflow-y: auto; }
+  /* 列表区不再被 flex 挤压：固定 220px 可滚，右栏自然展开不再自建第二层滚动 */
+  .sr-mark-main { flex: 0 0 auto; min-height: 0; padding: 10px 20px 0; }
+  .sr-block-list { flex: 0 0 auto; height: 220px; min-height: 220px; max-height: 220px; }
+  .sr-list-head, .sr-block { grid-template-columns: 16px 43px minmax(0, 1fr); }
+  .sr-list-head > span:last-child { display: none; }
+  .sr-block-body p, .sr-ai-hint, .sr-candidates, .sr-speaker-select { grid-column: 3; }
+  .sr-speaker-select { width: 100%; }
+  /* D 稿：右栏移到列表下方后横向铺开，不再占一整条竖栏 */
+  .sr-role-panel { display: flex; flex: 0 0 auto; flex-wrap: wrap; align-content: flex-start; gap: 8px 12px; width: auto; max-height: none; overflow: visible; border-left: 0; border-top: 1px solid #EEEDF7; padding: 8px 20px; }
+  .sr-role-panel-title { flex: 1 1 100%; margin: 0; }
+  .sr-narrator-create { flex: 1 1 240px; margin: 0; }
+  .sr-role-list { flex: 1 1 100%; flex-direction: row; flex-wrap: wrap; }
+  .sr-role-item { flex: 1 1 200px; }
+  .sr-discovered { flex: 1 1 100%; display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; border: 0; }
+  .sr-discovered h4 { flex: 1 1 100%; margin: 0; }
+  .sr-discovered > button { flex: 1 1 180px; width: auto; margin: 0; }
+  .sr-new-role-button { flex: 1 1 100%; margin: 0; }
+  .mark-footer { position: sticky; bottom: 0; }
+}
+/* 矮窗口只固定底部栏；列表/右栏高度由 980px 断点统一管，别再把 min-height 清成 0 让列表塌掉 */
+@media (max-height: 760px) {
+  .mark-footer { position: sticky; bottom: 0; background: #fff; }
+}
+
 /* ==================== 新手引导：首次横滑卡片 + 界面遮罩指引 ==================== */
 .header .tour-entry {
   display: inline-flex;

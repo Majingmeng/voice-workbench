@@ -361,9 +361,9 @@ export default function SpeakerRecognitionModal({
               {step === "mark" && `已按引号切分为 ${blocks.length} 块，可手动指定，也可让 AI 建议。`}
               {step === "confirm" && "确认角色和文本后，写回标准角色标签；原文及引号保持不变。"}
             </p>
+            {mode === "insert" && <span className="sr-caret-saved"><i />插入位置已保存</span>}
           </div>
           <div className="sr-header-actions">
-            {mode === "insert" && <span className="sr-caret-saved">插入位置已保存</span>}
             <button type="button" onClick={requestClose} aria-label="关闭">×</button>
           </div>
         </header>
@@ -425,9 +425,9 @@ export default function SpeakerRecognitionModal({
             <div className="sr-mark-main">
               <div className="sr-toolbar">
                 <div className="sr-quick-select">
-                  <button type="button" onClick={() => selectQuick("none")}>取消全选</button>
                   <button type="button" onClick={() => selectQuick("all")}>全选</button>
-                  <button type="button" onClick={() => selectQuick("unmarked")}>仅选未标记</button>
+                  <button type="button" onClick={() => selectQuick("none")}>取消全选</button>
+                  <button type="button" className="sr-quick-accent" onClick={() => selectQuick("unmarked")}>仅选未标记</button>
                   <button type="button" onClick={() => selectQuick("dialogue")}>仅选对话</button>
                   <button type="button" onClick={() => selectQuick("narration")}>仅选旁白</button>
                 </div>
@@ -465,6 +465,9 @@ export default function SpeakerRecognitionModal({
               {!selected.size && (
                 <div className="sr-warning">请先勾选要处理的文本块，或点「全选」。</div>
               )}
+              <div className="sr-list-head" aria-hidden="true">
+                <span>选</span><span>类型</span><span>原文与 AI 建议</span><span>说话人</span>
+              </div>
               <div className="sr-block-list">
                 {blocks.map((block, index) => (
                   <article
@@ -485,9 +488,9 @@ export default function SpeakerRecognitionModal({
                         <span className="sr-block-id">{block.id}</span>
                       </div>
                       <p>
-                        {block.ai && (
+                        {block.ai && (block.ai.needs_confirmation || roleNames.includes(block.ai.speaker)) && (
                           <span className={`sr-ai-badge${block.ai.needs_confirmation ? " pending" : ""}`}>
-                            AI{block.ai.needs_confirmation ? " · 待确认" : ""}
+                            {block.ai.needs_confirmation ? "待确认" : "AI 建议"}
                           </span>
                         )}
                         {block.ai && !block.ai.needs_confirmation && !roleNames.includes(block.ai.speaker) && (
@@ -497,12 +500,12 @@ export default function SpeakerRecognitionModal({
                       </p>
                       {block.ai && !block.ai.needs_confirmation && !roleNames.includes(block.ai.speaker) && (
                         <div className="sr-ai-hint">
-                          AI 建议：{block.ai.speaker}（新角色，需先在右侧创建并绑定音色）
+                          AI 建议：{block.ai.speaker} · 创建并绑定音色后可用
                         </div>
                       )}
                       {block.ai?.needs_confirmation && (
                         <div className="sr-candidates">
-                          <span>{(block.ai.candidates || []).length ? "可能是：" : "AI 拿不准，请在下拉里手动指定："}</span>
+                          <span>{(block.ai.candidates || []).length ? "可能是：" : "AI 拿不准，请在下拉中手动指定。"}</span>
                           {(block.ai.candidates || []).map((name) => (
                             <button key={name} type="button" onClick={() => assignSpeaker(block.id, name)}>{name}</button>
                           ))}
@@ -510,7 +513,7 @@ export default function SpeakerRecognitionModal({
                       )}
                     </div>
                     <select
-                      className="sr-speaker-select"
+                      className={`sr-speaker-select${block.speaker ? " bound" : ""}`}
                       value={block.speaker || ""}
                       onChange={(event) => assignSpeaker(block.id, event.target.value)}
                       aria-label={`第 ${index + 1} 块说话人`}

@@ -19,6 +19,11 @@ export type SpeakerBlock = {
 
 const DOUBLE_QUOTES = new Set(['"', "“", "”", "«", "»"]);
 
+// 可作为「闭合」的引号：直引号、右弯引号、法式右引号。
+// 真实稿件常把直引号与弯引号混用（例如 "Ah…”），闭合候选不再局限于
+// 与开引号同族的那一个字符；原文引号字符一律原样保留，不做标准化。
+const CLOSING_QUOTES = new Set(['"', "”", "»"]);
+
 const isQuote = (ch: string) => DOUBLE_QUOTES.has(ch);
 
 const matchingQuote = (open: string): string => {
@@ -45,6 +50,7 @@ const pushBlock = (
 /**
  * 按成对双引号切块：引号内为对话候选，引号外为旁白候选。
  * - 支持英文直引号、中文弯引号、法式引号；跨行引号先配对。
+ * - 直引号与弯引号混用（如 "Ah…”）按就近闭合处理，严格同族配对仍优先。
  * - 单引号和嵌套引号原样保留，不参与切分。
  * - 未闭合引号按旁白候选保留，绝不丢字。
  * - 只修剪块首尾空白，块内文字、引号和顺序完全保留。
@@ -63,18 +69,27 @@ export const splitSpeakerBlocks = (source: string): SpeakerBlock[] => {
     }
     const close = matchingQuote(ch);
     let j = i + 1;
-    let found = -1;
+    let strictFound = -1;
+    let looseFound = -1;
     while (j < text.length) {
       if (text[j] === "\\" && close === '"') {
         j += 2;
         continue;
       }
-      if (text[j] === close) {
-        found = j;
+      if (text[j] === close && strictFound < 0) strictFound = j;
+      if (CLOSING_QUOTES.has(text[j])) {
+        looseFound = j;
         break;
       }
       j += 1;
     }
+    // 严格同族配对优先：规范稿里最近的闭合候选就是同族闭引号，结果与旧版一致。
+    // 只有混用稿（更近处先出现跨族闭引号，如 "Ah…”）才改用就近闭合，
+    // 避免严格搜索一路扫到下一段开头引号、把整段旁白吞进对话。
+    const found =
+      looseFound >= 0 && (strictFound < 0 || looseFound <= strictFound)
+        ? looseFound
+        : strictFound;
     if (found < 0) {
       // 未闭合：剩余全文作为旁白候选，避免把后续文本误判成对话。
       break;
